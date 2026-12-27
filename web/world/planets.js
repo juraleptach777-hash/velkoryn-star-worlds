@@ -1,4 +1,4 @@
-export function initPlanets({ THREE, scene }) {
+﻿export function initPlanets({ THREE, scene }) {
   const planets = new Array();
 
   const makePlanetTexture = (style) => {
@@ -80,7 +80,7 @@ export function initPlanets({ THREE, scene }) {
 
     const atmo = new THREE.Mesh(
       sharedGeo,
-      new THREE.MeshBasicMaterial({ color: atmoColor, transparent: true, opacity: 0.16, side: THREE.BackSide })
+      new THREE.MeshBasicMaterial({ color: atmoColor, transparent: true, opacity: 0.32, side: THREE.BackSide, blending: THREE.AdditiveBlending, depthWrite: false })
     );
     atmo.scale.setScalar(radius * 1.045);
     group.add(atmo);
@@ -109,11 +109,11 @@ export function initPlanets({ THREE, scene }) {
   const RACES = ["Ксено", "Голем", "Псіонік", "Симбіонт", "Іфріт", "Архонт", "Вольт", "Спектр"];
   const PREFIXES = ["Рудна", "Пром-Сіть", "Альфа", "Бета", "Гамма", "Дельта", "Омега", "Сіріус", "Вега", "Альтаїр", "Рігель", "Антарес", "Кронос", "Елізіум", "Тау", "Зета", "Епсилон", "Нексус", "Геліос", "Титаніс"];
   const TEMPLATES = [
-    { cls: "EARTH_BIOSPHERE (0)", suit: "Без скафандра / Базовий", res: "Кисень, Вода, Їжа (Біосфера)", rCol: 0x10b981, tex: "earth", atmo: 0x38bdf8 },
-    { cls: "SOLAR_ENERGY (2)", suit: "SUIT_SOLAR_COOLING (3)", res: "Сонячна плазма, Титан", rCol: 0xf59e0b, tex: "solar", atmo: 0xf97316 },
-    { cls: "ICE_RICH (1)", suit: "SUIT_CRYO_THERMAL (2)", res: "Кріо-кристали, Дейтерій", rCol: 0x38bdf8, tex: "ice", atmo: 0x7dd3fc },
-    { cls: "ACID_RICH (3)", suit: "SUIT_ACID_HAZMAT (4)", res: "Рідкісна руда, Ізотопи", rCol: 0xa3e635, tex: "acid", atmo: 0xa3e635 },
-    { cls: "GAS_GIANT (2)", suit: "SUIT_SOLAR_COOLING (3)", res: "Гелій-3, Паливний газ", rCol: 0xfbbf24, tex: "gas", atmo: 0xfde68a }
+    { cls: "EARTH_BIOSPHERE (0)", suit: "Р‘РµР· СЃРєР°С„Р°РЅРґСЂР° / Р‘Р°Р·РѕРІРёР№", res: "РљРёСЃРµРЅСЊ, Р’РѕРґР°, Р‡Р¶Р° (Р‘С–РѕСЃС„РµСЂР°)", rCol: 0x10b981, tex: "earth", atmo: 0x38bdf8 },
+    { cls: "SOLAR_ENERGY (2)", suit: "SUIT_SOLAR_COOLING (3)", res: "РЎРѕРЅСЏС‡РЅР° РїР»Р°Р·РјР°, РўРёС‚Р°РЅ", rCol: 0xf59e0b, tex: "solar", atmo: 0xf97316 },
+    { cls: "ICE_RICH (1)", suit: "SUIT_CRYO_THERMAL (2)", res: "РљСЂС–Рѕ-РєСЂРёСЃС‚Р°Р»Рё, Р”РµР№С‚РµСЂС–Р№", rCol: 0x38bdf8, tex: "ice", atmo: 0x7dd3fc },
+    { cls: "ACID_RICH (3)", suit: "SUIT_ACID_HAZMAT (4)", res: "Р С–РґРєС–СЃРЅР° СЂСѓРґР°, Р†Р·РѕС‚РѕРїРё", rCol: 0xa3e635, tex: "acid", atmo: 0xa3e635 },
+    { cls: "GAS_GIANT (2)", suit: "SUIT_SOLAR_COOLING (3)", res: "Р“РµР»С–Р№-3, РџР°Р»РёРІРЅРёР№ РіР°Р·", rCol: 0xfbbf24, tex: "gas", atmo: 0xfde68a }
   ];
 
   const systems = [];
@@ -121,7 +121,7 @@ export function initPlanets({ THREE, scene }) {
   for (let sysId = 1; sysId <= 100; sysId++) {
     const planetCount = randInt(10, 20);
     const raceName = RACES[(sysId - 1) % RACES.length];
-    const baseName = sysId === 1 ? "Рудна" : sysId === 2 ? "Пром-Сіть" : `${PREFIXES[(sysId - 1) % PREFIXES.length]}-${sysId}`;
+    const baseName = sysId === 1 ? "Р СѓРґРЅР°" : sysId === 2 ? "РџСЂРѕРј-РЎС–С‚СЊ" : `${PREFIXES[(sysId - 1) % PREFIXES.length]}-${sysId}`;
 
     let cx = 0, cz = 0;
     if (sysId === 2) { cx = 120000; cz = 0; }
@@ -193,4 +193,5 @@ export function initPlanets({ THREE, scene }) {
     }
   };
 }
+
 
